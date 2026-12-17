@@ -1,149 +1,458 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b1c">
-  <title>Hiếu | Trang cá nhân</title>
-  <style>
-    :root { --cyan:#68f3ff; --violet:#a78bfa; --ink:#080b1c; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body {
-      margin:0; min-height:100vh; color:#f7f8ff;
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 15%, #263b76 0, transparent 36%),
-        radial-gradient(ellipse at 85% 75%, #492568 0, transparent 35%),
-        linear-gradient(135deg,#080b1c,#11152c 55%,#090d20);
-      overflow-x:hidden;
-    }
-    #stars { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
-    .orb { position:fixed; width:280px; height:280px; border-radius:50%; filter:blur(85px); opacity:.24; z-index:-1; animation:drift 12s ease-in-out infinite alternate; }
-    .orb.one { background:#00d9ff; top:12%; left:-130px; }
-    .orb.two { background:#9b5cff; right:-130px; bottom:8%; animation-delay:-5s; }
-    @keyframes drift { to { transform:translate(70px,-45px) scale(1.2); } }
-    nav { width:min(1100px,92%); margin:auto; padding:24px 0; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-weight:900; letter-spacing:2px; font-size:1.15rem; color:var(--cyan); text-shadow:0 0 18px #68f3ff88; }
-    nav a { color:#d9def8; text-decoration:none; margin-left:22px; font-size:.92rem; transition:.25s; }
-    nav a:hover { color:var(--cyan); }
-    main { width:min(1100px,92%); margin:auto; }
-    .hero { min-height:76vh; display:grid; place-items:center; text-align:center; padding:55px 0 75px; }
-    .tag { display:inline-block; border:1px solid #ffffff30; background:#ffffff0c; padding:9px 16px; border-radius:99px; color:#cbd5ff; font-size:.85rem; backdrop-filter:blur(10px); }
-    h1 { font-size:clamp(2.8rem,9vw,6.8rem); line-height:1.04; margin:24px 0 16px; letter-spacing:-3px; }
-    .gradient { background:linear-gradient(90deg,#fff,var(--cyan),#bd9aff,#fff); background-size:250% auto; color:transparent; background-clip:text; -webkit-background-clip:text; animation:shine 5s linear infinite; }
-    @keyframes shine { to { background-position:250% center; } }
-    .subtitle { color:#b8c1e5; font-size:clamp(1rem,2.5vw,1.25rem); max-width:620px; margin:0 auto 30px; line-height:1.8; }
-    .actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-block; border:0; cursor:pointer; padding:14px 22px; border-radius:14px; font-weight:750; text-decoration:none; transition:transform .25s,box-shadow .25s; }
-    .btn:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 12px 35px #52eaff35; }
-    .primary { color:#07101d; background:linear-gradient(100deg,var(--cyan),#b8a0ff); }
-    .secondary { color:#eff2ff; border:1px solid #ffffff38; background:#ffffff0c; }
-    .section-title { text-align:center; font-size:clamp(1.8rem,5vw,2.6rem); margin:0 0 12px; }
-    .section-note { text-align:center; color:#aeb8dd; margin:0 0 34px; }
-    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-bottom:75px; }
-    .card { padding:26px; border:1px solid #ffffff20; border-radius:22px; background:linear-gradient(145deg,#ffffff12,#ffffff05); backdrop-filter:blur(12px); transition:.3s; }
-    .card:hover { transform:translateY(-8px); border-color:#68f3ff88; box-shadow:0 18px 45px #0005,0 0 24px #68f3ff18; }
-    .icon { font-size:2rem; }
-    .card h3 { margin:14px 0 8px; }
-    .card p { color:#b8c1e5; line-height:1.7; margin:0; }
-    .contact { text-align:center; padding:34px 20px 65px; border:1px solid #ffffff20; border-radius:25px; background:#ffffff09; margin-bottom:45px; }
-    footer { text-align:center; padding:0 15px 28px; color:#8f9abd; font-size:.9rem; }
-    .reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease,transform .8s ease; }
-    .reveal.show { opacity:1; transform:translateY(0); }
-    @media(max-width:760px) { .cards { grid-template-columns:1fr; } nav a { margin-left:12px; font-size:.82rem; } h1 { letter-spacing:-1.5px; } }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROGRAMMER WORLD | Future of Technology</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#080b16;
+  --card:#11182a;
+  --blue:#38bdf8;
+  --purple:#a78bfa;
+  --text:#f1f5ff;
+  --muted:#9aa9c3;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:#080b16dd;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+}
+.nav{
+  max-width:1200px;margin:auto;padding:17px 22px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-family:'Space Grotesk';font-size:22px;
+  font-weight:900;color:var(--blue);
+}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:13px;color:var(--muted);transition:.3s}
+nav a:hover{color:var(--blue)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;text-align:center;
+  padding:130px 20px 90px;
+  position:relative;overflow:hidden;
+  background:
+  radial-gradient(ellipse at 50% 30%,#17416c66,transparent 55%),
+  radial-gradient(ellipse at 80% 80%,#6c35a533,transparent 45%);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(#ffffff08 1px,transparent 1px),
+  linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:50px 50px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+.hero-content{position:relative;max-width:900px}
+.tag{
+  display:inline-block;border:1px solid #38bdf855;
+  padding:9px 17px;border-radius:30px;
+  color:var(--blue);font-size:12px;letter-spacing:2px;
+  margin-bottom:28px;background:#38bdf80b;
+}
+h1{
+  font-family:'Space Grotesk';font-size:clamp(43px,8vw,86px);
+  line-height:1.08;font-weight:900;letter-spacing:-4px;
+}
+.gradient{
+  background:linear-gradient(90deg,#38bdf8,#a78bfa,#f0abfc);
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{
+  color:var(--muted);font-size:16px;
+  max-width:650px;margin:25px auto;line-height:1.9;
+}
+.btn{
+  display:inline-block;padding:14px 24px;
+  border-radius:10px;font-weight:700;font-size:14px;
+  margin:7px;transition:.3s;
+}
+.primary{background:linear-gradient(100deg,#0284c7,#7c3aed);color:white}
+.secondary{border:1px solid #ffffff30;color:white}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #38bdf833}
+section{padding:100px 22px}
+.container{max-width:1150px;margin:auto}
+.section-title{text-align:center;margin-bottom:55px}
+.section-title h2{
+ font-family:'Space Grotesk';font-size:clamp(30px,5vw,46px);
+ margin-bottom:15px;
+}
+.section-title p{color:var(--muted);line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+ background:linear-gradient(145deg,#141e34,#0d1424);
+ border:1px solid #ffffff12;border-radius:18px;
+ padding:28px;transition:.35s;
+}
+.card:hover{transform:translateY(-8px);border-color:#38bdf866}
+.icon{font-size:35px;margin-bottom:20px}
+.card h3{font-size:19px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+.languages{grid-template-columns:repeat(4,1fr)}
+.lang{
+ padding:25px 15px;text-align:center;
+ background:#11182a;border:1px solid #ffffff10;
+ border-radius:15px;transition:.3s;
+}
+.lang:hover{border-color:var(--purple);transform:scale(1.04)}
+.lang .icon{font-size:37px}
+.lang h3{margin-bottom:9px}
+.lang p{font-size:12px;color:var(--muted)}
+.about{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:50px;align-items:center;
+}
+.about-box{
+ background:linear-gradient(135deg,#12395b,#33225b);
+ padding:40px;border-radius:25px;
+ border:1px solid #ffffff20;
+}
+.about-box .big{font-size:70px}
+.about-box h3{font-size:27px;margin:20px 0}
+.about-box p{line-height:1.9;color:#c7d2fe}
+.about-text h2{font-size:38px;margin-bottom:20px}
+.about-text p{color:var(--muted);line-height:2;margin-bottom:15px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.skill{
+ background:#11182a;border-radius:12px;
+ padding:22px;border:1px solid #ffffff10;
+}
+.skill h3{font-size:15px;margin-bottom:10px}
+.skill p{font-size:13px;color:var(--muted);line-height:1.8}
+.timeline{border-left:2px solid #38bdf855;margin-left:15px;padding-left:30px}
+.step{position:relative;margin-bottom:35px}
+.step:before{
+ content:"";position:absolute;left:-38px;top:5px;
+ width:13px;height:13px;border-radius:50%;
+ background:var(--blue);box-shadow:0 0 15px var(--blue);
+}
+.step h3{margin-bottom:9px}
+.step p{color:var(--muted);line-height:1.8;font-size:14px}
+.project{
+ background:linear-gradient(120deg,#122c4b,#241b46);
+ padding:45px;border-radius:25px;
+ text-align:center;border:1px solid #ffffff15;
+}
+.project h2{font-size:35px;margin-bottom:15px}
+.project p{color:#cbd5e1;line-height:1.8}
+footer{
+ text-align:center;padding:45px 20px;
+ border-top:1px solid #ffffff15;color:var(--muted);
+ font-size:13px;line-height:2;
+}
+footer strong{color:var(--blue)}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ nav{
+  display:none;position:absolute;top:65px;left:0;
+  width:100%;background:#0b1020;
+  padding:25px;flex-direction:column;
+ }
+ nav.open{display:flex}
+ .menu{display:block}
+ .cards{grid-template-columns:1fr 1fr}
+ .languages{grid-template-columns:1fr 1fr}
+ .about{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+ .cards{grid-template-columns:1fr}
+ .skills{grid-template-columns:1fr}
+ h1{letter-spacing:-2px}
+ section{padding:75px 18px}
+ .project{padding:28px}
+}
+</style>
 </head>
 <body>
-  <canvas id="stars"></canvas>
-  <div class="orb one"></div><div class="orb two"></div>
-  <nav>
-    <div class="logo">HIẾU.DEV ✦</div>
-    <div><a href="#about">Giới thiệu</a><a href="#contact">Liên hệ</a></div>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="#home">PROGRAMMER<span>.</span></a>
+  <nav id="nav">
+   <a href="#home">Trang chủ</a>
+   <a href="#about">Giới thiệu</a>
+   <a href="#languages">Ngôn ngữ</a>
+   <a href="#careers">Nghề nghiệp</a>
+   <a href="#roadmap">Lộ trình</a>
   </nav>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div>
-        <span class="tag">✦ WEBSITE CÁ NHÂN CỦA HIẾU</span>
-        <h1>Xin chào,<br><span class="gradient">mình là Hiếu chan bố mày đi!</span></h1>
-        <p class="subtitle">Chào mừng bạn ghé thăm góc nhỏ của mình trên Internet. Cùng khám phá, học hỏi và sáng tạo những điều thú vị nhé!</p>
-        <div class="actions">
-          <a class="btn primary" href="#about">Khám phá ngay ↓</a>
-          <button class="btn secondary" id="helloBtn">Nhấn vào đây ✨</button>
-        </div>
-      </div>
-    </section>
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">✦ THE FUTURE IS WRITTEN IN CODE ✦</div>
+  <h1>WELCOME TO<br><span class="gradient">PROGRAMMER</span><br>WORLD.</h1>
+  <p>
+   Khám phá thế giới lập trình – nơi những dòng code
+   biến ý tưởng thành hiện thực. Công nghệ không chỉ
+   thay đổi thế giới, mà còn được tạo nên bởi chính bạn.
+  </p>
+  <a href="#about" class="btn primary">Khám phá ngay →</a>
+  <a href="#languages" class="btn secondary">Tìm hiểu công nghệ</a>
+ </div>
+</section>
 
-    <section id="about" class="reveal">
-      <h2 class="section-title">Một chút về mình</h2>
-      <p class="section-note">Những điều mình yêu thích 💙</p>
-      <div class="cards">
-        <article class="card"><div class="icon">🐍</div><h3>Yêu lập trình</h3><p>Mình đang khám phá thế giới lập trình và học cách tạo ra những sản phẩm thú vị.</p></article>
-        <article class="card"><div class="icon">💻</div><h3>Đam mê công nghệ</h3><p>Mình thích tìm hiểu máy tính, điện thoại và những điều mới mẻ về công nghệ.</p></article>
-        <article class="card"><div class="icon">🚀</div><h3>Không ngừng học hỏi</h3><p>Mỗi ngày học thêm một chút, từng bước biến ý tưởng thành hiện thực và mình có những người bạn luôn lắng nghe và thấu hiểu (Duy).</p></article>
-      </div>
-    </section>
+<section id="about">
+ <div class="container about">
+  <div class="about-box reveal">
+   <div class="big">👨‍💻</div>
+   <h3>Think. Code. Create.</h3>
+   <p>
+    Một lập trình viên không chỉ viết code.
+    Họ giải quyết vấn đề, sáng tạo sản phẩm
+    và xây dựng những công nghệ của tương lai.
+   </p>
+  </div>
+  <div class="about-text reveal">
+   <h2>Developer là ai?</h2>
+   <p>
+    Developer (lập trình viên) là người sử dụng
+    ngôn ngữ lập trình để xây dựng phần mềm,
+    website, ứng dụng và nhiều hệ thống công nghệ.
+   </p>
+   <p>
+    Từ chiếc điện thoại bạn đang sử dụng,
+    những trò chơi yêu thích đến trí tuệ nhân tạo,
+    tất cả đều có sự đóng góp của lập trình.
+   </p>
+   <p>
+    Đây là lĩnh vực đòi hỏi tư duy logic,
+    sự kiên trì, khả năng sáng tạo và tinh thần
+    học hỏi không ngừng.
+   </p>
+  </div>
+ </div>
+</section>
 
-    <section id="contact" class="contact reveal">
-      <h2 class="section-title">Cảm ơn bạn đã ghé thăm!</h2>
-      <p class="section-note">Chúc bạn có một ngày thật vui vẻ 🌟</p>
-      <button class="btn primary" id="topBtn">Lên đầu trang ↑</button>
-    </section>
-  </main>
-  <footer>© 2026 HIẾU.DEV · Được tạo bằng HTML, CSS và JavaScript 💙</footer>
+<section id="languages">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Programming <span class="gradient">Languages</span></h2>
+   <p>Những ngôn ngữ tạo nên thế giới công nghệ.</p>
+  </div>
+  <div class="cards languages">
+   <div class="lang reveal">
+    <div class="icon">🐍</div>
+    <h3>Python</h3>
+    <p>AI, tự động hóa, dữ liệu và ứng dụng.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">⚡</div>
+    <h3>C++</h3>
+    <p>Phần mềm hiệu năng cao, hệ thống và game.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">🌐</div>
+    <h3>JavaScript</h3>
+    <p>Website tương tác và ứng dụng web.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">☕</div>
+    <h3>Java</h3>
+    <p>Ứng dụng doanh nghiệp và Android.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">🎨</div>
+    <h3>HTML</h3>
+    <p>Xây dựng cấu trúc website.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">💎</div>
+    <h3>CSS</h3>
+    <p>Thiết kế giao diện và hiệu ứng.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">🦀</div>
+    <h3>Rust</h3>
+    <p>Lập trình hệ thống an toàn.</p>
+   </div>
+   <div class="lang reveal">
+    <div class="icon">📱</div>
+    <h3>Kotlin</h3>
+    <p>Phát triển ứng dụng Android.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <script>
-    // Hiệu ứng lời chào
-    document.getElementById('helloBtn').addEventListener('click', () => {
-      alert('Xin chào bạn! Rất vui vì bạn đã ghé thăm website của Hiếu 🎉');
-    });
-    document.getElementById('topBtn').addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+<section id="careers">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Explore <span class="gradient">Tech Careers</span></h2>
+   <p>Những lĩnh vực hấp dẫn trong ngành công nghệ thông tin.</p>
+  </div>
+  <div class="cards">
+   <div class="card reveal">
+    <div class="icon">🌍</div>
+    <h3>Web Developer</h3>
+    <p>Xây dựng website, giao diện người dùng,
+    hệ thống trực tuyến và nền tảng web.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🤖</div>
+    <h3>AI Engineer</h3>
+    <p>Nghiên cứu và phát triển trí tuệ nhân tạo,
+    machine learning và các mô hình thông minh.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🎮</div>
+    <h3>Game Developer</h3>
+    <p>Phát triển trò chơi điện tử, thiết kế
+    gameplay và xây dựng thế giới ảo.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">🔐</div>
+    <h3>Cybersecurity</h3>
+    <p>Bảo vệ hệ thống, dữ liệu và phát hiện
+    những lỗ hổng bảo mật.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">📊</div>
+    <h3>Data Scientist</h3>
+    <p>Phân tích dữ liệu, tìm kiếm xu hướng
+    và tạo ra những thông tin hữu ích.</p>
+   </div>
+   <div class="card reveal">
+    <div class="icon">⚙️</div>
+    <h3>Software Engineer</h3>
+    <p>Thiết kế, phát triển và bảo trì
+    những hệ thống phần mềm.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-    // Hiệu ứng nội dung xuất hiện khi cuộn
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+<section>
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Developer <span class="gradient">Skills</span></h2>
+   <p>Những kỹ năng quan trọng trên hành trình lập trình.</p>
+  </div>
+  <div class="skills">
+   <div class="skill reveal">
+    <h3>🧠 Tư duy logic</h3>
+    <p>Phân tích vấn đề và tìm ra cách giải quyết hợp lý.</p>
+   </div>
+   <div class="skill reveal">
+    <h3>💻 Kỹ năng lập trình</h3>
+    <p>Hiểu cú pháp, cấu trúc dữ liệu và thuật toán.</p>
+   </div>
+   <div class="skill reveal">
+    <h3>🔍 Giải quyết lỗi</h3>
+    <p>Biết đọc thông báo lỗi, kiểm tra và sửa code.</p>
+   </div>
+   <div class="skill reveal">
+    <h3>🌎 Tiếng Anh</h3>
+    <p>Đọc tài liệu kỹ thuật và giao tiếp trong cộng đồng.</p>
+   </div>
+   <div class="skill reveal">
+    <h3>🤝 Làm việc nhóm</h3>
+    <p>Chia sẻ kiến thức, phối hợp và xây dựng sản phẩm.</p>
+   </div>
+   <div class="skill reveal">
+    <h3>🔥 Kiên trì</h3>
+    <p>Không ngừng học hỏi và cải thiện khả năng mỗi ngày.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-    // Những hạt sáng chuyển động trên nền
-    const canvas = document.getElementById('stars');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = innerWidth * dpr;
-      canvas.height = innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      particles = Array.from({ length: Math.min(65, Math.floor(innerWidth / 10)) }, () => ({
-        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-        r: Math.random() * 1.8 + .5, speed: Math.random() * .35 + .12,
-        phase: Math.random() * Math.PI * 2
-      }));
-    }
-    function animate() {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      particles.forEach(p => {
-        p.y -= p.speed;
-        if (p.y < -5) { p.y = innerHeight + 5; p.x = Math.random() * innerWidth; }
-        p.phase += .025;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(164, 226, 255, ${.25 + (Math.sin(p.phase) + 1) * .3})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(animate);
-    }
-    addEventListener('resize', resize);
-    resize(); animate();
-  </script>
+<section id="roadmap">
+ <div class="container">
+  <div class="section-title reveal">
+   <h2>Your <span class="gradient">Coding Roadmap</span></h2>
+   <p>Lộ trình tham khảo để bắt đầu trở thành lập trình viên.</p>
+  </div>
+  <div class="timeline">
+   <div class="step reveal">
+    <h3>01. Computer Fundamentals</h3>
+    <p>Tìm hiểu máy tính, hệ điều hành, phần mềm,
+    internet và cách hoạt động của máy tính.</p>
+   </div>
+   <div class="step reveal">
+    <h3>02. Learn Programming</h3>
+    <p>Bắt đầu với Python, biến, kiểu dữ liệu,
+    điều kiện, vòng lặp và hàm.</p>
+   </div>
+   <div class="step reveal">
+    <h3>03. Problem Solving</h3>
+    <p>Rèn luyện thuật toán, tư duy logic
+    và thực hành các bài tập lập trình.</p>
+   </div>
+   <div class="step reveal">
+    <h3>04. Build Projects</h3>
+    <p>Tạo ứng dụng nhỏ, website và những
+    sản phẩm thực tế của riêng bạn.</p>
+   </div>
+   <div class="step reveal">
+    <h3>05. Become a Developer</h3>
+    <p>Tiếp tục học chuyên sâu, xây dựng portfolio
+    và phát triển con đường công nghệ của mình.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="project reveal">
+   <div class="icon">🚀</div>
+   <h2>THE FUTURE IS YOURS</h2>
+   <p>
+    Không ai trở thành lập trình viên chỉ sau một đêm.
+    Mỗi dòng code bạn viết hôm nay là một bước tiến
+    đến tương lai mà bạn muốn xây dựng.
+   </p>
+   <br>
+   <a href="#home" class="btn primary">BACK TO TOP ↑</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>PROGRAMMER WORLD</strong><br>
+ Explore Technology • Create Innovation • Build Future<br>
+ © 2026 Programmer World. Made with ❤️ and Code.
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('nav').classList.toggle('open');
+}
+document.querySelectorAll('nav a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  document.getElementById('nav').classList.remove('open');
+ });
+});
+const observer = new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
